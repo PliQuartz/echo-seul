@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="author" content="PliQuartz">
+  <meta name="description" content="Rejouez une onde à rebours dans deux cuves simulées. Un capteur, 24 essais puis 2 747 positions pour tester votre intuition.">
+  <title>Écho seul · D’où vient l’onde ?</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="papier.css">
+  <script defer src="ondes.js"></script>
+  <script defer src="donnees/serie.js"></script>
+  <script defer src="donnees/limites.js"></script>
+  <script defer src="dessin.js"></script>
+  <script defer src="experience.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+    <symbol id="i-return" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M21 5v14l-9-7Zm-9 0v14l-9-7Z"/></symbol>
+    <symbol id="i-forth" viewBox="0 0 24 24"><path d="M3 5v14l9-7Zm9 0v14l9-7Z"/></symbol>
+    <symbol id="i-disks" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.6"/><circle cx="17" cy="8" r="3.6"/><circle cx="9" cy="17" r="3.6"/><circle cx="18" cy="18" r="1.6"/></symbol>
+    <symbol id="i-blank" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/></symbol>
+    <symbol id="i-new" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  </defs>
+</svg>
+<header class="wrap">
+  <a class="brand" href="#experience" aria-label="Écho seul, revenir à l’expérience">
+    <svg viewBox="0 0 54 42" aria-hidden="true">
+      <path d="M4 5q15 16 0 32M12 5q15 16 0 32M20 5q15 16 0 32M28 5q15 16 0 32" stroke-width="2.6"/>
+      <circle cx="45" cy="21" r="4.6" fill="#d65426" stroke="none"/>
+    </svg> Écho seul
+  </a>
+  <nav aria-label="Chapitres">
+    <a href="#experience">Expérience</a><a href="#resultats">Résultats</a><a href="#miroir">Limite</a><a href="#methode">Méthode</a>
+  </nav>
+  <span class="local"><i></i> Simulation locale</span>
+</header>
+<main class="wrap">
+  <noscript>Cette expérience nécessite JavaScript. Les données et les instructions restent disponibles dans le dossier.</noscript>
+  <p id="problem" role="alert" hidden></p>
+  <section id="experience" class="lab" aria-labelledby="question">
+    <div class="intro">
+      <p class="kicker">Retournement temporel</p>
+      <h1 id="question">D’où vient <br><em>l’onde&nbsp;?</em></h1>
+      <p>Un seul capteur a enregistré une impulsion. Rejouez son écho dans la cuve pour retrouver la source cachée.</p>
+    </div>
+    <figure class="instrument">
+      <div class="console">
+        <div class="tank">
+          <canvas id="water" width="968" height="680" role="img" aria-label="Champ de retour dans la cuve. Recherche à gauche, capteur à droite."></canvas>
+          <div class="screen"><span id="phase">Aperçu du retour</span><span id="clock"></span></div>
+        </div>
+        <div class="strip">
+          <button class="animate" id="animate" aria-label="Animer le retour" title="Animer le retour"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+          <div class="track">
+            <canvas id="wave" width="1200" height="106" aria-hidden="true"></canvas>
+            <input id="time" aria-label="Pas du retour" type="range" min="0" max="463" step="1" value="392">
+          </div>
+          <button id="jump" class="tip" title="Aller au verdict">Verdict <svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
+        </div>
+      </div>
+      <figcaption class="key">
+        <span><i class="box"></i> Recherche</span><span><i class="dot"></i> Capteur</span><span><i class="cross"></i> Pic</span><span><i class="ring"></i> Source</span>
+      </figcaption>
+    </figure>
+    <div class="controls">
+      <fieldset class="choice">
+        <legend>Cuve</legend>
+        <div class="pair">
+          <label><input type="radio" name="tank" value="vide"><span><svg aria-hidden="true"><use href="#i-blank"/></svg>Vide</span></label>
+          <label><input type="radio" name="tank" value="disques" checked><span><svg aria-hidden="true"><use href="#i-disks"/></svg>9 disques</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="choice">
+        <legend>Lecture</legend>
+        <div class="pair">
+          <label><input type="radio" name="mode" value="inverse" checked><span><svg aria-hidden="true"><use href="#i-back"/></svg>À rebours</span></label>
+          <label><input type="radio" name="mode" value="normal"><span><svg aria-hidden="true"><use href="#i-forth"/></svg>À l’endroit</span></label>
+        </div>
+      </fieldset>
+      <div class="length">
+        <label for="length">Écoute <output id="steps" for="length">480 pas</output></label>
+        <input id="length" type="range" min="180" max="480" step="60" value="480" aria-describedby="clip">
+        <span id="clip" class="visually">On garde le début du signal et on remplace la fin par du silence avant lecture.</span>
+      </div>
+      <div class="summary" role="status" aria-atomic="true">
+        <strong id="finding">Source cachée</strong>
+        <span id="details">Mesure au pas 463 · tolérance de 3 cases.</span>
+        <span id="levels" hidden></span>
+      </div>
+      <button class="primary" id="start"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Lancer le retour</span></button>
+      <div class="tools">
+        <button id="change" class="link"><svg aria-hidden="true"><use href="#i-new"/></svg>Changer la source</button>
+        <button id="download" class="link" hidden><svg aria-hidden="true"><use href="#i-down"/></svg>Trace CSV</button>
+      </div>
+    </div>
+  </section>
+  <section id="resultats" class="chapter" aria-labelledby="scores">
+    <div class="copy">
+      <p class="kicker">Série de 24 départs</p>
+      <h2 id="scores">Les obstacles <em>aident-ils&nbsp;?</em></h2>
+      <p>J’attendais au moins quatre réussites de plus avec les disques. À 480 pas, les deux cuves retrouvent les 24 sources à trois cases près. <strong>La prévision est réfutée.</strong></p>
+      <p>Avec la moitié du signal, la cuve vide garde neuf réussites d’avance. Les durées plus courtes ont été étudiées après le premier résultat.</p>
+      <button class="link action" id="short">Essayer une écoute de 240 pas <svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
+    </div>
+    <div class="chart">
+      <h3>Sources retrouvées à rebours <span>sur&nbsp;24</span></h3>
+      <div class="chartkey"><span>Cuve vide</span><span>9 disques</span></div>
+      <div id="bars"></div>
+      <p>À l’endroit, la même trace de 480 pas donne 0 réussite en cuve vide et 1 avec les disques. Ce témoin réussit une fois sans inversion.</p>
+      <button class="link" id="lucky">Rejouer ce cas <svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
+    </div>
+  </section>
+  <section id="zone" class="chapter" aria-labelledby="blind">
+    <div class="copy">
+      <p class="kicker">Exploration après la série</p>
+      <h2 id="blind">Ce que les 24 points <em>ont manqué</em></h2>
+      <p>En essayant ensuite les 2 747 départs possibles à rebours sur 480 pas, on trouve <strong>17 échecs avec les disques</strong> et aucun en cuve vide. Tous se cachent dans trois colonnes que la série initiale a sautées.</p>
+      <p>Dans ces 17 cas, un creux l’emporte sur la crête au départ. Comparez les deux valeurs signées sous le verdict.</p>
+      <label for="failed">Choisir un départ parmi les 17</label>
+      <select id="failed"></select>
+      <button class="link action" id="retry">Rejouer avec les disques <svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
+      <p class="hint">Passez ensuite sur « Vide » pour comparer le même départ.</p>
+    </div>
+    <figure class="atlas">
+      <canvas id="map" width="1020" height="812" role="img" aria-label="Carte des positions de départ et agrandissement des deux groupes d’échecs."></canvas>
+      <figcaption><span>○ &nbsp;24 départs initiaux</span><span>■ &nbsp;17 échecs</span></figcaption>
+    </figure>
+  </section>
+  <section id="miroir" class="chapter" aria-labelledby="limit">
+    <div class="copy">
+      <p class="kicker">Contre-épreuve</p>
+      <h2 id="limit">Deux sources,<br><em>un même écho&nbsp;?</em></h2>
+      <p>En cuve vide, deux impulsions partent séparément de points symétriques. Si le capteur reste sur l’axe, les deux enregistrements sont identiques. Même un pic très net ne permet pas de choisir.</p>
+      <button class="link action" id="shift">Décaler le capteur de 8 cases <svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
+    </div>
+    <figure class="proof">
+      <canvas id="mirror" width="1080" height="500" role="img" aria-label="Comparaison de deux enregistrements"></canvas>
+      <figcaption id="delta" role="status"></figcaption>
+    </figure>
+  </section>
+  <section id="methode" aria-labelledby="how">
+    <p class="kicker">Notes de laboratoire</p>
+    <h2 id="how">Refaire <em>l’expérience</em></h2>
+    <details>
+      <summary>Que voit-on dans la cuve&nbsp;?</summary>
+      <p>Le capteur en (111, 34) reçoit l’onde puis sert de haut-parleur dans la même cuve remise au repos. Le film montre ce retour calculé. Le turquoise indique un champ positif, le cuivre un champ négatif. Le contraste s’adapte à chaque essai. Les disques et les murs réfléchissent l’onde.</p>
+      <p>La courbe montre le signal réinjecté jusqu’à la mesure. Faites glisser le curseur pour parcourir le retour. À rebours, les derniers échantillons repartent en premier. Les échos qui empruntent des chemins différents peuvent se rejoindre près du départ. À l’endroit, on conserve les valeurs et leur énergie, dans leur ordre initial.</p>
+    </details>
+    <details>
+      <summary>Comment décide-t-on d’une réussite&nbsp;?</summary>
+      <p>On connaît l’instant du départ et le rectangle à explorer. L’impulsion est centrée au pas 16 d’un enregistrement allant de 0 à 479. Au retour, on lit donc le champ au pas 479 − 16 = 463. Le plus grand écart à zéro parmi les 2 747 points du rectangle désigne le pic. En cas d’égalité, la lecture se fait de haut en bas, puis de gauche à droite. Aucune position n’est retenue si le champ est nul.</p>
+      <p>On révèle alors le départ. Une erreur de trois cases au plus compte pour une réussite. Le moteur ignore la position réelle pendant le retour. En mode court, on coupe la fin de l’enregistrement en la remplaçant par des zéros avant toute inversion.</p>
+      <p>Au départ (13, 51) avec les disques, le champ atteint +0,016095 à la source et −0,016477 au pic. Un creux légèrement plus profond que la crête au départ suffit donc à déplacer le verdict de 7,6 cases.</p>
+      <p>Ce signe négatif est une observation faite après coup. Inversez la polarité du signal et les signes s’échangent sans déplacer le pic. La règle de mesure conserve donc la valeur absolue.</p>
+    </details>
+    <details>
+      <summary>Jusqu’où peut-on généraliser&nbsp;?</summary>
+      <p>Le calcul utilise la même grille et les mêmes parois aux deux passages, sans bruit ni absorption. Un seul capteur enregistre la trace, mais pour évaluer le retour on observe tout le champ simulé. Il faudrait un modèle de la cuve ou d’autres moyens de mesure pour le faire en situation réelle.</p>
+      <p>Les 24 positions forment une grille fixe. Ces résultats ne prédisent ni une probabilité générale ni la performance d’un capteur réel. La discrétisation, la forme des obstacles, le temps disponible et la symétrie comptent.</p>
+    </details>
+    <details>
+      <summary>Protocole, données et vérification</summary>
+      <p>Le dossier contient une notice, le protocole complet, le moteur de calcul et deux méthodes de vérification. Les données sont synthétiques, en unités de grille. La cuve et les traces du miroir sont calculées sur cet appareil. Le graphique et la carte résument les séries précalculées.</p>
+      <p>Ces liens ouvrent les fichiers locaux dans un nouvel onglet ou les téléchargent selon votre navigateur. Les CSV utilisent la virgule entre les colonnes et le point décimal.</p>
+      <div class="files">
+        <a href="README.md" target="_blank" rel="noopener">Notice ↗</a>
+        <a href="PROTOCOLE.md" target="_blank" rel="noopener">Protocole ↗</a>
+        <a href="donnees/traces.csv" target="_blank" rel="noopener" download>48 traces</a>
+        <a href="donnees/verdicts.csv" target="_blank" rel="noopener" download>336 verdicts</a>
+        <a href="donnees/miroir.csv" target="_blank" rel="noopener" download>Deux sources</a>
+        <a href="donnees/zone.csv" target="_blank" rel="noopener" download>2 747 points</a>
+        <a href="donnees/limite.csv" target="_blank" rel="noopener" download>Cas (13, 51)</a>
+        <a href="donnees/champs.csv" target="_blank" rel="noopener" download>17 échecs</a>
+      </div>
+    </details>
+  </section>
+</main>
+<footer class="wrap"><span>Écho seul · V1 · PliQuartz</span><a href="#experience">Retour à la cuve ↑</a></footer>
+<dialog id="picker" aria-labelledby="selectTitle">
+  <form id="sourceForm">
+    <button class="close" id="close" type="button" aria-label="Fermer"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <h2 id="selectTitle">Changer la source</h2>
+    <p>Gardez les réglages de la cuve. Choisissez un départ de la série ou entrez vos coordonnées, depuis le coin supérieur gauche.</p>
+    <label for="preset">Départ</label>
+    <select id="preset"><option value="">Coordonnées libres</option></select>
+    <div class="coords">
+      <label>X · de 9 à 49<input id="x" type="number" required min="9" max="49" step="1"></label>
+      <label>Y · de 9 à 75<input id="y" type="number" required min="9" max="75" step="1"></label>
+    </div>
+    <button class="primary" type="submit">Utiliser ce point</button>
+    <button class="link" id="random" type="button">Tirer un point au hasard et le cacher</button>
+  </form>
+</dialog>
+</body>
+</html>
