@@ -32,173 +32,204 @@
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
   </defs>
 </svg>
-<header class="wrap">
-  <a class="brand" href="#experience" aria-label="Écho seul, revenir à l’expérience">
+<header class="wrap" id="en">
+  <a class="brand" href="#experience" aria-label="Écho seul, revenir à l’expérience" data-name="Écho seul, back to the experiment">
     <svg viewBox="0 0 54 42" aria-hidden="true">
       <path d="M4 5q15 16 0 32M12 5q15 16 0 32M20 5q15 16 0 32M28 5q15 16 0 32" stroke-width="2.6"/>
       <circle cx="45" cy="21" r="4.6" fill="#d65426" stroke="none"/>
     </svg> Écho seul
   </a>
-  <nav aria-label="Chapitres">
-    <a href="#experience">Expérience</a><a href="#resultats">Résultats</a><a href="#miroir">Limite</a><a href="#methode">Méthode</a>
+  <button class="language" id="language" type="button" lang="en" aria-label="Switch to English">English</button>
+  <nav aria-label="Chapitres" data-name="Sections">
+    <a href="#experience"><span data-en="Tank">Cuve</span></a><a href="#resultats"><span data-en="Results">Résultats</span></a><a href="#blind"><span data-en="Map">Carte</span></a><a href="#miroir"><span data-en="Mirror">Miroir</span></a><a href="#methode"><span data-en="Method">Méthode</span></a>
   </nav>
-  <span class="local"><i></i> Simulation locale</span>
+  <span class="local"><i></i><span data-en="Local simulation">Simulation locale</span></span>
 </header>
 <main class="wrap">
-  <noscript>Cette expérience nécessite JavaScript. Les données et les instructions restent disponibles dans le dossier.</noscript>
+  <noscript>Activez JavaScript pour lancer la simulation. <span lang="en">Enable JavaScript to run the simulation. The instructions and data are available offline.</span></noscript>
   <p id="problem" role="alert" hidden></p>
   <section id="experience" class="lab" aria-labelledby="question">
     <div class="intro">
-      <p class="kicker">Retournement temporel</p>
-      <h1 id="question">D’où vient <br><em>l’onde&nbsp;?</em></h1>
-      <p>Un seul capteur a enregistré une impulsion. Rejouez son écho dans la cuve pour retrouver la source cachée.</p>
+      <p class="kicker"><span data-en="Time reversal">Retournement temporel</span></p>
+      <h1 id="question"><span data-en="Where did">D’où vient</span> <br><em><span data-en="the wave start?">l’onde ?</span></em></h1>
+      <p><span data-en="One sensor recorded a pulse. Play its echo back into the simulated tank to find the hidden source.">Un seul capteur a enregistré une impulsion. Rejouez son écho dans la cuve pour retrouver la source cachée.</span></p>
     </div>
     <figure class="instrument">
       <div class="console">
         <div class="tank">
           <canvas id="water" width="968" height="680" role="img" aria-label="Champ de retour dans la cuve. Recherche à gauche, capteur à droite."></canvas>
-          <div class="screen"><span id="phase">Aperçu du retour</span><span id="clock"></span></div>
+          <div class="screen" aria-hidden="true"><span id="phase">Aperçu du retour</span><span id="clock"></span></div>
         </div>
         <div class="strip">
           <button class="animate" id="animate" aria-label="Animer le retour" title="Animer le retour"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
           <div class="track">
             <canvas id="wave" width="1200" height="106" aria-hidden="true"></canvas>
-            <input id="time" aria-label="Pas du retour" type="range" min="0" max="463" step="1" value="392">
+            <input autocomplete="off" id="time" aria-label="Pas du retour" data-name="Replay step" type="range" min="0" max="463" step="1" value="392" aria-describedby="timeHelp">
+            <span class="visually" id="timeHelp"><span data-en="Steps 0 to 463. Arrows move one step. End reveals the verdict.">Pas 0 à 463. Les flèches déplacent d’un pas. Fin révèle le verdict.</span></span>
           </div>
           <button id="jump" class="tip" title="Aller au verdict">Verdict <svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
         </div>
       </div>
       <figcaption class="key">
-        <span><i class="box"></i> Recherche</span><span><i class="dot"></i> Capteur</span><span><i class="cross"></i> Pic</span><span><i class="ring"></i> Source</span>
+        <span><i class="box"></i><span data-en="Search area">Recherche</span></span><span><i class="dot"></i><span data-en="Sensor">Capteur</span></span><span><i class="cross"></i><span data-en="Peak">Pic</span></span><span><i class="ring"></i>Source</span>
       </figcaption>
     </figure>
     <div class="controls">
       <fieldset class="choice">
-        <legend>Cuve</legend>
+        <legend><span data-en="Tank">Cuve</span></legend>
         <div class="pair">
-          <label><input type="radio" name="tank" value="vide"><span><svg aria-hidden="true"><use href="#i-blank"/></svg>Vide</span></label>
-          <label><input type="radio" name="tank" value="disques" checked><span><svg aria-hidden="true"><use href="#i-disks"/></svg>9 disques</span></label>
+          <label><input autocomplete="off" type="radio" name="tank" value="vide"><span><svg aria-hidden="true"><use href="#i-blank"/></svg><span data-en="Empty">Vide</span></span></label>
+          <label><input autocomplete="off" type="radio" name="tank" value="disques" checked><span><svg aria-hidden="true"><use href="#i-disks"/></svg><span data-en="9 discs">9 disques</span></span></label>
         </div>
       </fieldset>
       <fieldset class="choice">
-        <legend>Lecture</legend>
+        <legend><span data-en="Replay">Lecture</span></legend>
         <div class="pair">
-          <label><input type="radio" name="mode" value="inverse" checked><span><svg aria-hidden="true"><use href="#i-back"/></svg>À rebours</span></label>
-          <label><input type="radio" name="mode" value="normal"><span><svg aria-hidden="true"><use href="#i-forth"/></svg>À l’endroit</span></label>
+          <label><input autocomplete="off" type="radio" name="mode" value="inverse" checked><span><svg aria-hidden="true"><use href="#i-back"/></svg><span data-en="Reverse">À rebours</span></span></label>
+          <label><input autocomplete="off" type="radio" name="mode" value="normal"><span><svg aria-hidden="true"><use href="#i-forth"/></svg><span data-en="Forward">À l’endroit</span></span></label>
         </div>
       </fieldset>
       <div class="length">
-        <label for="length">Écoute <output id="steps" for="length">480 pas</output></label>
-        <input id="length" type="range" min="180" max="480" step="60" value="480" aria-describedby="clip">
-        <span id="clip" class="visually">On garde le début du signal et on remplace la fin par du silence avant lecture.</span>
+        <label for="length"><span data-en="Samples">Écoute</span> <output id="steps" for="length" aria-hidden="true">480 pas</output></label>
+        <input autocomplete="off" id="length" type="range" min="180" max="480" step="60" value="480" aria-describedby="clip">
+        <span id="clip" class="visually"></span>
       </div>
       <div class="summary" role="status" aria-atomic="true">
         <strong id="finding">Source cachée</strong>
         <span id="details">Mesure au pas 463 · tolérance de 3 cases.</span>
         <span id="levels" hidden></span>
       </div>
+      <p id="prompt" hidden><span data-en="Compare the error at 240, 300 and 360 samples. Change only Samples, one step of 60 at a time.">Notez l’erreur à 240, 300 et 360 pas. Changez uniquement l’écoute, par pas de 60.</span></p>
       <button class="primary" id="start"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Lancer le retour</span></button>
       <div class="tools">
-        <button id="change" class="link"><svg aria-hidden="true"><use href="#i-new"/></svg>Changer la source</button>
-        <button id="download" class="link" hidden><svg aria-hidden="true"><use href="#i-down"/></svg>Trace CSV</button>
+        <button id="change" class="link"><svg aria-hidden="true"><use href="#i-new"/></svg><span data-en="Change source">Changer la source</span></button>
+        <button id="download" class="link" hidden><svg aria-hidden="true"><use href="#i-down"/></svg><span data-en="Save CSV">Trace CSV</span></button>
       </div>
     </div>
   </section>
   <section id="resultats" class="chapter" aria-labelledby="scores">
     <div class="copy">
-      <p class="kicker">Série de 24 départs</p>
-      <h2 id="scores">Les obstacles <em>aident-ils&nbsp;?</em></h2>
-      <p>J’attendais au moins quatre réussites de plus avec les disques. À 480 pas, les deux cuves retrouvent les 24 sources à trois cases près. <strong>La prévision est réfutée.</strong></p>
-      <p>Avec la moitié du signal, la cuve vide garde neuf réussites d’avance. Les durées plus courtes ont été étudiées après le premier résultat.</p>
-      <button class="link action" id="short">Essayer une écoute de 240 pas <svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
+      <p class="kicker"><span data-en="24 starting points">Série de 24 départs</span></p>
+      <h2 id="scores"><span data-en="Do obstacles">Les obstacles</span> <em><span data-en="help?">aident-ils ?</span></em></h2>
+      <p><span data-en="I expected at least four more hits with the discs. Reversing all 480 samples located all 24 sources within three grid cells in both tanks.">J’attendais au moins quatre réussites de plus avec les disques. À rebours sur 480 pas, les deux cuves retrouvent les 24 sources à trois cases près.</span> <strong><span data-en="The prediction failed.">La prévision est réfutée.</span></strong></p>
+      <p><span data-en="With half the samples, the empty tank scores nine more hits. The shorter recordings were tested after the initial study.">Avec la moitié du signal, la cuve vide garde neuf réussites d’avance. Les durées plus courtes ont été étudiées après le premier résultat.</span></p>
+      <button class="link action" id="short"><span data-en="Try 240 samples">Essayer une écoute de 240 pas</span> <svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
     </div>
     <div class="chart">
-      <h3>Sources retrouvées à rebours <span>sur&nbsp;24</span></h3>
-      <div class="chartkey"><span>Cuve vide</span><span>9 disques</span></div>
+      <h3><span data-en="Hits in reverse">Sources retrouvées à rebours</span> <span><span data-en="out of 24">sur 24</span></span></h3>
+      <div class="chartkey"><span><span data-en="Empty tank">Cuve vide</span></span><span><span data-en="9 discs">9 disques</span></span></div>
+      <p class="axis"><span data-en="Samples kept">Échantillons conservés</span></p>
       <div id="bars"></div>
-      <p>À l’endroit, la même trace de 480 pas donne 0 réussite en cuve vide et 1 avec les disques. Ce témoin réussit une fois sans inversion.</p>
-      <button class="link" id="lucky">Rejouer ce cas <svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
+      <p><span data-en="Playing all 480 samples forward gives no hits in the empty tank and one with the discs. The control meets the threshold once.">À l’endroit sur 480 pas, la cuve vide donne 0 réussite et les disques 1. Le témoin passe le seuil une fois sans inversion.</span></p>
+      <button class="link" id="lucky"><span data-en="Try the forward hit">Rejouer ce cas</span> <svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
     </div>
+    <aside id="longer" class="paired" aria-labelledby="more">
+      <div>
+        <p class="kicker"><span data-en="Make a prediction · case 16">À vous de prévoir · cas 16</span></p>
+        <h3 id="more"><span data-en="From 12 hits to 17. Do all 12 stay hits?">De 12 à 17 réussites. Les 12 premières sont-elles toutes conservées ?</span></h3>
+        <p><span data-en="With nine discs, the peak is exactly at (45, 48) after keeping 240 samples. Where will it be at 300? Keep the source fixed. Move the Samples slider one notch to the right, then one more to 360.">Avec les disques, le pic est exactement en (45, 48) à 240 pas. Où sera-t-il à 300 ? Gardez le même départ et poussez le curseur d’écoute d’un cran, puis encore un jusqu’à 360.</span></p>
+      </div>
+      <button class="link action" id="challenge"><span data-en="Try (45, 48) at 240 samples">Tester (45, 48) à 240 pas</span> <svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
+      <details id="pairResult">
+        <summary><span data-en="Which cases changed at 300 samples?">Quels cas ont changé à 300 pas ?</span></summary>
+        <p><span data-en="Nine of the first 12 hits remain. Eight new hits bring the count to 17. Three cases go the other way.">Neuf des 12 réussites sont conservées. Huit nouvelles portent le total à 17. Trois cas suivent le chemin inverse.</span></p>
+        <dl>
+          <dt><span data-en="Miss to hit">Échec puis réussite</span></dt><dd>02 · 06 · 09 · 10 · 13 · 14 · 19 · 21</dd>
+          <dt><span data-en="Hit to miss">Réussite puis échec</span></dt><dd>16 · 18 · 23</dd>
+        </dl>
+        <p><span data-en="Case 16 moves from an exact hit to a miss by 30.2 cells, then back to an exact hit at 360. At 300 the strongest peak is further away, even though the field at the source also grew. This example was chosen after comparing the results.">Le cas 16 passe d’une position exacte à une erreur de 30,2 cases, puis retrouve la position exacte à 360 pas. À 300 pas, le pic dominant se déplace au loin alors que le champ à la source augmente aussi. Ce cas a été choisi après comparaison des résultats.</span></p>
+      </details>
+    </aside>
   </section>
   <section id="zone" class="chapter" aria-labelledby="blind">
     <div class="copy">
-      <p class="kicker">Exploration après la série</p>
-      <h2 id="blind">Ce que les 24 points <em>ont manqué</em></h2>
-      <p>En essayant ensuite les 2 747 départs possibles à rebours sur 480 pas, on trouve <strong>17 échecs avec les disques</strong> et aucun en cuve vide. Tous se cachent dans trois colonnes que la série initiale a sautées.</p>
-      <p>Dans ces 17 cas, un creux l’emporte sur la crête au départ. Comparez les deux valeurs signées sous le verdict.</p>
-      <label for="failed">Choisir un départ parmi les 17</label>
-      <select id="failed"></select>
-      <button class="link action" id="retry">Rejouer avec les disques <svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
-      <p class="hint">Passez ensuite sur « Vide » pour comparer le même départ.</p>
+      <p class="kicker"><span data-en="Follow-up study">Exploration après la série</span></p>
+      <h2 id="blind"><span data-en="What 24 points">Ce que les 24 points</span> <em><span data-en="missed">ont manqué</span></em></h2>
+      <p><span data-en="Testing all 2,747 starting points with 480 samples in reverse revealed">À rebours sur 480 pas, le balayage des 2 747 départs possibles donne</span> <strong><span data-en="17 misses with the discs">17 échecs avec les disques</span></strong> <span data-en="and none in the empty tank. All 17 lie in three columns skipped by the original test.">et aucun en cuve vide. Tous se situent dans trois colonnes absentes de la série initiale.</span></p>
+      <p><span data-en="A hit allows up to three cells of error. In each miss, a trough outweighs the crest at the source. Compare the two signed values below the verdict.">Une erreur de trois cases au plus compte pour une réussite. Dans les 17 échecs, un creux l’emporte sur la crête au départ. Comparez les deux valeurs signées sous le verdict.</span></p>
+      <label for="failed"><span data-en="Choose one of the 17 misses">Choisir un départ parmi les 17</span></label>
+      <select autocomplete="off" id="failed"></select>
+      <button class="link action" id="retry"><span data-en="Replay with discs">Rejouer avec les disques</span> <svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
+      <p class="hint"><span data-en="Then select Empty to compare the same starting point.">Passez ensuite sur « Vide » pour comparer le même départ.</span></p>
     </div>
     <figure class="atlas">
       <canvas id="map" width="1020" height="812" role="img" aria-label="Carte des positions de départ et agrandissement des deux groupes d’échecs."></canvas>
-      <figcaption><span>○ &nbsp;24 départs initiaux</span><span>■ &nbsp;17 échecs</span></figcaption>
+      <figcaption><span><span data-en="○  24 initial points">○  24 départs initiaux</span></span><span><span data-en="■  17 misses">■  17 échecs</span></span></figcaption>
     </figure>
   </section>
   <section id="miroir" class="chapter" aria-labelledby="limit">
     <div class="copy">
-      <p class="kicker">Contre-épreuve</p>
-      <h2 id="limit">Deux sources,<br><em>un même écho&nbsp;?</em></h2>
-      <p>En cuve vide, deux impulsions partent séparément de points symétriques. Si le capteur reste sur l’axe, les deux enregistrements sont identiques. Même un pic très net ne permet pas de choisir.</p>
+      <p class="kicker"><span data-en="Symmetry check">Contre-épreuve</span></p>
+      <h2 id="limit"><span data-en="Two sources,">Deux sources,</span><br><em><span data-en="one echo?">un même écho ?</span></em></h2>
+      <p><span data-en="In the empty tank, two separate pulses start at mirror positions. A sensor on the centre line records identical traces. Even a sharp peak cannot tell the two sources apart.">En cuve vide, deux impulsions partent séparément de points symétriques. Si le capteur reste sur l’axe, les deux enregistrements sont identiques. Même un pic très net ne permet pas de choisir.</span></p>
       <button class="link action" id="shift">Décaler le capteur de 8 cases <svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
     </div>
     <figure class="proof">
       <canvas id="mirror" width="1080" height="500" role="img" aria-label="Comparaison de deux enregistrements"></canvas>
-      <figcaption id="delta" role="status"></figcaption>
+      <figcaption id="delta"></figcaption>
+      <span class="visually" id="mirrorStatus" role="status"></span>
     </figure>
   </section>
   <section id="methode" aria-labelledby="how">
-    <p class="kicker">Notes de laboratoire</p>
-    <h2 id="how">Refaire <em>l’expérience</em></h2>
+    <p class="kicker"><span data-en="Lab notes">Notes de laboratoire</span></p>
+    <h2 id="how"><span data-en="Repeat the">Refaire</span> <em><span data-en="experiment">l’expérience</span></em></h2>
     <details>
-      <summary>Que voit-on dans la cuve&nbsp;?</summary>
-      <p>Le capteur en (111, 34) reçoit l’onde puis sert de haut-parleur dans la même cuve remise au repos. Le film montre ce retour calculé. Le turquoise indique un champ positif, le cuivre un champ négatif. Le contraste s’adapte à chaque essai. Les disques et les murs réfléchissent l’onde.</p>
-      <p>La courbe montre le signal réinjecté jusqu’à la mesure. Faites glisser le curseur pour parcourir le retour. À rebours, les derniers échantillons repartent en premier. Les échos qui empruntent des chemins différents peuvent se rejoindre près du départ. À l’endroit, on conserve les valeurs et leur énergie, dans leur ordre initial.</p>
+      <summary><span data-en="What does the tank show?">Que voit-on dans la cuve ?</span></summary>
+      <p><span data-en="The sensor at (111, 34) records a pulse, then acts as a speaker in the same tank after it resets to rest. The silent animation shows the simulated replay. Teal means positive field, copper means negative. Contrast adjusts between trials. The walls and discs reflect waves.">Le capteur en (111, 34) reçoit l’onde puis sert de haut-parleur dans la même cuve remise au repos. Le film montre ce retour calculé, sans son. Le turquoise indique un champ positif, le cuivre un champ négatif. Le contraste s’adapte à chaque essai. Les disques et les murs réfléchissent l’onde.</span></p>
+      <p><span data-en="The waveform shows the samples played up to the measurement. Its slider moves through the replay. In reverse, the last samples go first. Echoes that took different paths can meet near the source. Forward plays the same values in their original order.">La courbe montre le signal réinjecté jusqu’à la mesure. Son curseur permet de parcourir le retour. À rebours, les derniers échantillons repartent en premier. Les échos qui empruntent des chemins différents peuvent se rejoindre près du départ. À l’endroit, le capteur rejoue les mêmes valeurs dans leur ordre initial.</span></p>
     </details>
     <details>
-      <summary>Comment décide-t-on d’une réussite&nbsp;?</summary>
-      <p>On connaît l’instant du départ et le rectangle à explorer. L’impulsion est centrée au pas 16 d’un enregistrement allant de 0 à 479. Au retour, on lit donc le champ au pas 479 − 16 = 463. Le plus grand écart à zéro parmi les 2 747 points du rectangle désigne le pic. En cas d’égalité, la lecture se fait de haut en bas, puis de gauche à droite. Aucune position n’est retenue si le champ est nul.</p>
-      <p>On révèle alors le départ. Une erreur de trois cases au plus compte pour une réussite. Le moteur ignore la position réelle pendant le retour. En mode court, on coupe la fin de l’enregistrement en la remplaçant par des zéros avant toute inversion.</p>
-      <p>Au départ (13, 51) avec les disques, le champ atteint +0,016095 à la source et −0,016477 au pic. Un creux légèrement plus profond que la crête au départ suffit donc à déplacer le verdict de 7,6 cases.</p>
-      <p>Ce signe négatif est une observation faite après coup. Inversez la polarité du signal et les signes s’échangent sans déplacer le pic. La règle de mesure conserve donc la valeur absolue.</p>
+      <summary><span data-en="What counts as a hit?">Comment décide-t-on d’une réussite ?</span></summary>
+      <p><span data-en="The source time and search area are known. The pulse is centred on step 16 in a recording numbered 0 to 479. We read the field at step 479 − 16 = 463. The peak is the largest absolute field value across 2,747 points. Exact ties go to the first point, reading rows from top to bottom and each row from left to right. An all-zero field gives no location.">On connaît l’instant du départ et le rectangle à explorer. L’impulsion est centrée au pas 16 d’un enregistrement allant de 0 à 479. On lit le champ au pas 479 − 16 = 463. La plus grande valeur absolue parmi les 2 747 points du rectangle désigne le pic. En cas d’égalité exacte, la lecture se fait de haut en bas, puis de gauche à droite. Un champ nul ne donne aucune position.</span></p>
+      <p><span data-en="The replay calculation has no access to the true source position. We then reveal it and measure the straight-line distance to the peak. A hit means an error of at most three grid cells before rounding. Shortening the recording replaces its tail with zeros before any reversal.">Le calcul du retour ignore la position réelle. On la révèle pour mesurer la distance en ligne droite jusqu’au pic. Une erreur de trois cases au plus compte pour une réussite, avant arrondi. En mode court, on remplace la fin de l’enregistrement par des zéros avant toute inversion.</span></p>
+      <p><span data-en="At (13, 51) with nine discs and 480 samples in reverse, the field is +0.016095 at the source and −0.016477 at the peak. A slightly deeper trough shifts the estimate by 7.6 cells. Reversing polarity flips both signs without moving the peak. The negative sign was observed after the study and does not define a miss.">Au départ (13, 51) avec les disques à rebours sur 480 pas, le champ atteint +0,016095 à la source et −0,016477 au pic. Un creux un peu plus profond déplace le verdict de 7,6 cases. Inverser la polarité retourne les signes sans déplacer le pic. Le signe négatif observé après coup ne constitue pas un critère d’échec.</span></p>
     </details>
     <details>
-      <summary>Jusqu’où peut-on généraliser&nbsp;?</summary>
-      <p>Le calcul utilise la même grille et les mêmes parois aux deux passages, sans bruit ni absorption. Un seul capteur enregistre la trace, mais pour évaluer le retour on observe tout le champ simulé. Il faudrait un modèle de la cuve ou d’autres moyens de mesure pour le faire en situation réelle.</p>
-      <p>Les 24 positions forment une grille fixe. Ces résultats ne prédisent ni une probabilité générale ni la performance d’un capteur réel. La discrétisation, la forme des obstacles, le temps disponible et la symétrie comptent.</p>
+      <summary><span data-en="How do I repeat a trial with the keyboard?">Comment refaire un essai au clavier ?</span></summary>
+      <p><span data-en="Tab moves through controls. Press Enter or Space on a button. Use arrows to change the tank, direction, sample count or replay step. End on the waveform jumps to the verdict. With reduced motion, the large button shows the result immediately. The triangle still plays the animation on request.">Tab parcourt les commandes. Entrée ou Espace active un bouton. Les flèches changent la cuve, le sens, la durée ou le pas du retour. Fin sur la courbe donne le verdict. Si les animations sont réduites, le grand bouton donne le résultat directement. Le triangle permet toujours de lancer le film.</span></p>
+      <p><span data-en="Choose Change source. Select a case or enter two whole numbers. Escape cancels. Use this point keeps the location hidden. Select Verdict to reveal it. Record the peak, error and signed values. Change just one setting. Save CSV keeps all 480 rows.">Dans « Changer la source », choisissez un cas ou entrez deux nombres entiers. Échap annule. « Utiliser ce point » garde le départ caché. Activez « Verdict » pour le révéler. Notez le pic, l’erreur et les valeurs signées, puis changez un seul réglage. « Trace CSV » conserve les 480 lignes.</span></p>
     </details>
     <details>
-      <summary>Protocole, données et vérification</summary>
-      <p>Le dossier contient une notice, le protocole complet, le moteur de calcul et deux méthodes de vérification. Les données sont synthétiques, en unités de grille. La cuve et les traces du miroir sont calculées sur cet appareil. Le graphique et la carte résument les séries précalculées.</p>
-      <p>Ces liens ouvrent les fichiers locaux dans un nouvel onglet ou les téléchargent selon votre navigateur. Les CSV utilisent la virgule entre les colonnes et le point décimal.</p>
+      <summary><span data-en="What are the limits?">Jusqu’où peut-on généraliser ?</span></summary>
+      <p><span data-en="Both passes use identical grids and boundaries, without noise or absorption. Only one sensor records the trace. Estimating the source also uses the entire simulated field in the search area. A physical experiment would need a calibrated model or additional measurements.">Le calcul utilise la même grille et les mêmes parois aux deux passages, sans bruit ni absorption. Un seul capteur enregistre la trace. Pour évaluer le retour, on observe tout le champ simulé dans le rectangle. Une expérience réelle demanderait un modèle calibré ou d’autres mesures.</span></p>
+      <p><span data-en="The first 24 points form a fixed grid. The full set of 2,747 positions includes those 24. These counts do not predict general odds or real sensor performance. Grid spacing, obstacle shape, duration and symmetry all matter.">Les 24 positions forment une grille fixe. Les 2 747 départs incluent ces 24 points. Ces résultats ne prédisent ni une probabilité générale ni les performances d’un capteur réel. La grille, la forme des obstacles, la durée et la symétrie comptent.</span></p>
+    </details>
+    <details>
+      <summary><span data-en="Research notes, data and checks">Protocole, données et vérification</span></summary>
+      <p><span data-en="The tank and mirror traces are computed on this device. The chart and map summarise precomputed trials. All data are synthetic. The English research note includes a key to the French CSV headers.">La simulation et les deux traces du miroir sont calculées ici. Le graphique et la carte résument des essais précalculés. Les données sont synthétiques. La note de recherche anglaise donne aussi la légende des colonnes françaises.</span></p>
+      <p><span data-en="Your browser opens the local files in a new tab or downloads them. CSV files use commas between columns and a decimal point.">Les fichiers locaux s’ouvrent dans un autre onglet ou sont téléchargés. Les CSV utilisent la virgule entre les colonnes et le point décimal.</span></p>
       <div class="files">
-        <a href="README.md" target="_blank" rel="noopener">Notice ↗</a>
-        <a href="PROTOCOLE.md" target="_blank" rel="noopener">Protocole ↗</a>
+        <a href="README.md" target="_blank" rel="noopener"><span data-en="Quick start ↗">Notice ↗</span></a>
+        <a href="RESEARCH.md" target="_blank" rel="noopener"><span data-en="Research note ↗">Recherche en anglais ↗</span></a>
+        <a href="PROTOCOLE.md" target="_blank" rel="noopener"><span data-en="French protocol ↗">Protocole ↗</span></a>
         <a href="donnees/traces.csv" target="_blank" rel="noopener" download>48 traces</a>
-        <a href="donnees/verdicts.csv" target="_blank" rel="noopener" download>336 verdicts</a>
-        <a href="donnees/miroir.csv" target="_blank" rel="noopener" download>Deux sources</a>
-        <a href="donnees/zone.csv" target="_blank" rel="noopener" download>2 747 points</a>
-        <a href="donnees/limite.csv" target="_blank" rel="noopener" download>Cas (13, 51)</a>
-        <a href="donnees/champs.csv" target="_blank" rel="noopener" download>17 échecs</a>
+        <a href="donnees/verdicts.csv" target="_blank" rel="noopener" download><span data-en="336 outcomes">336 verdicts</span></a>
+        <a href="donnees/miroir.csv" target="_blank" rel="noopener" download><span data-en="Two sources">Deux sources</span></a>
+        <a href="donnees/zone.csv" target="_blank" rel="noopener" download><span data-en="2,747 points">2 747 points</span></a>
+        <a href="donnees/limite.csv" target="_blank" rel="noopener" download><span data-en="Case (13, 51)">Cas (13, 51)</span></a>
+        <a href="donnees/champs.csv" target="_blank" rel="noopener" download><span data-en="17 misses">17 échecs</span></a>
       </div>
     </details>
   </section>
 </main>
-<footer class="wrap"><span>Écho seul · V1 · PliQuartz</span><a href="#experience">Retour à la cuve ↑</a></footer>
-<dialog id="picker" aria-labelledby="selectTitle">
-  <form id="sourceForm">
-    <button class="close" id="close" type="button" aria-label="Fermer"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
-    <h2 id="selectTitle">Changer la source</h2>
-    <p>Gardez les réglages de la cuve. Choisissez un départ de la série ou entrez vos coordonnées, depuis le coin supérieur gauche.</p>
-    <label for="preset">Départ</label>
-    <select id="preset"><option value="">Coordonnées libres</option></select>
-    <div class="coords">
-      <label>X · de 9 à 49<input id="x" type="number" required min="9" max="49" step="1"></label>
-      <label>Y · de 9 à 75<input id="y" type="number" required min="9" max="75" step="1"></label>
+<footer class="wrap"><span>Écho seul · 1.1.0 · PliQuartz</span><a href="#experience"><span data-en="Back to the tank ↑">Retour à la cuve ↑</span></a></footer>
+<dialog id="picker" aria-labelledby="selectTitle" aria-describedby="instructions">
+  <form id="sourceForm" novalidate>
+    <div class="dialog-actions">
+      <button class="language" id="pickerLanguage" type="button" lang="en" aria-label="Switch to English">English</button>
+      <button class="close" id="close" type="button" aria-label="Fermer" data-name="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
-    <button class="primary" type="submit">Utiliser ce point</button>
-    <button class="link" id="random" type="button">Tirer un point au hasard et le cacher</button>
+    <h2 id="selectTitle"><span data-en="Change source">Changer la source</span></h2>
+    <p id="instructions"><span data-en="Keep your settings. Choose a case or enter whole numbers. Coordinates start at the top left. X increases to the right and Y downwards.">Gardez les réglages. Choisissez un départ de la série ou entrez des coordonnées entières depuis le coin supérieur gauche. X augmente vers la droite, Y vers le bas.</span></p>
+    <label for="preset"><span data-en="Starting point">Départ</span></label>
+    <select autocomplete="off" id="preset" autofocus><option value="">Coordonnées libres</option></select>
+    <div class="coords">
+      <label><span data-en="X · 9 to 49">X · de 9 à 49</span><input autocomplete="off" id="x" type="number" required min="9" max="49" step="1"></label>
+      <label><span data-en="Y · 9 to 75">Y · de 9 à 75</span><input autocomplete="off" id="y" type="number" required min="9" max="75" step="1"></label>
+    </div>
+    <p id="validation" role="alert" hidden></p>
+    <button class="primary" type="submit"><span data-en="Use this point">Utiliser ce point</span></button>
+    <button class="link" id="random" type="button"><span data-en="Pick a random hidden point">Tirer un point au hasard et le cacher</span></button>
   </form>
 </dialog>
 </body>

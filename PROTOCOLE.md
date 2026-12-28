@@ -1,5 +1,7 @@
 # Écho seul · Protocole et résultats de la V1
 
+[English research note](RESEARCH.md) · [Essais guidés](README.md) · Édition 1.1.0
+
 **Question.** Les détours imposés par des disques réfléchissants aident-ils un capteur unique à retrouver un choc dans une cuve numérique ?
 
 Un signal court peut atteindre le capteur par plusieurs chemins. Si on le rejoue dans le sens inverse, les contributions qui ont pris le plus de temps repartent les premières. Certaines peuvent se rejoindre à proximité de leur point de départ. Les détours peuvent aussi arriver trop tard pour être enregistrés. L’expérience mesure où se forme le plus grand écart à zéro à un instant fixé.
@@ -69,6 +71,14 @@ Les disques perdent neuf réussites à 240 pas par rapport à la cuve vide. L’
 À rebours sur 480 pas, un balayage des 2 747 positions, **24 initiales incluses**, donne 2 747 réussites sans disques et 2 730 avec. Les 17 erreurs supérieures à trois cases se situent dans les colonnes 13, 14 et 15. Quatorze se trouvent entre les lignes 45 et 53, trois aux lignes 74 et 75. Pour (13, 51), le verdict passe de (13, 50) en cuve vide à (20, 48) avec les disques. Les erreurs correspondantes sont 1 et √58 ≈ 7,62.
 
 Un détail du cas (13, 51) a motivé une vérification supplémentaire. Le creux au pic vaut −0,016477 et le champ au départ +0,016095. Parmi les 17 échecs, les 17 pics retenus ont un signe négatif. Parmi les 2 730 réussites dans cette cuve, aucun. **Ce constat est exploratoire.** La crête émise est positive dans tous ces essais. Multiplier la trace par −1 inverse les signes du retour et laisse les distances inchangées. Le signe seul ne permet donc pas de détecter une erreur si la polarité est inconnue. Le critère initial est conservé.
+
+### Une écoute plus longue conserve-t-elle chaque réussite ?
+
+Avec neuf disques à rebours, le total passe de 12 à 17 réussites entre 240 et 300 échantillons. Avant de lire la suite, essayez (45, 48) à 240, 300 et 360 pas. Gardez la même cuve et le même sens.
+
+Ce rapprochement des lignes de [verdicts.csv](donnees/verdicts.csv) par coordonnées a été choisi **après** la série. Neuf départs restent des réussites et quatre restent des échecs. Huit deviennent des réussites et trois cessent de l’être, les cas 16, 18 et 23. On peut refaire ce [contrôle par cas](tests/pairs.cjs) avec `node tests/pairs.cjs`.
+
+Au départ (45, 48), cas 16, les pics successifs sont (45, 48), (28, 73) et (45, 48). Les distances sont donc 0, √914 ≈ 30,2 et 0. Entre 240 et 300 pas, le champ au départ augmente de +0,004144 à +0,004268. À 300 pas, le creux de −0,007875 en (28, 73) l’emporte en valeur absolue. Un champ plus fort au bon endroit ne suffit pas à y situer le maximum.
 
 ### Deux origines indiscernables
 

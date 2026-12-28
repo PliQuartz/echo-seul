@@ -127,7 +127,7 @@ globalThis.Dessin = (() => {
     point(g, x, h/2, 7); g.fillStyle="#ffab69"; g.fill();
   }
 
-  function mirror(canvas, a,b, sensorY) {
+  function mirror(canvas, a,b, sensorY, english=false) {
     const g = canvas.getContext("2d"), w=canvas.width, h=canvas.height;
     g.clearRect(0,0,w,h);
     g.setTransform(w/540,0,0,h/250,0,0);
@@ -144,7 +144,7 @@ globalThis.Dessin = (() => {
     point(g,111.5,sensorY+.5,3.2); g.fillStyle="#fff9df"; g.fill();
     g.restore();
     g.font="14px Segoe UI, sans-serif"; g.fillStyle="#e4f2ed";
-    g.fillText("Capteur (111, "+sensorY+")",22,35);
+    g.fillText((english ? "Sensor" : "Capteur")+" (111, "+sensorY+")",22,35);
     const factor=37/Math.max(...a.map(Math.abs), ...b.map(Math.abs));
     for (const [i,trace] of [a,b].entries()) {
       const y=i*109+78, color=i ? "#ffaf79":"#81edda";
@@ -153,7 +153,7 @@ globalThis.Dessin = (() => {
       g.lineWidth=1.38; curve(g,trace,255,263,y,factor,color);
     }
   }
-  function atlas(canvas, misses, selected) {
+  function atlas(canvas, misses, selected, english=false) {
     const g = canvas.getContext("2d");
     g.setTransform(canvas.width/510,0,0,canvas.height/406,0,0);
     g.clearRect(0,0,510,406);
@@ -163,8 +163,8 @@ globalThis.Dessin = (() => {
       g.font=(bold ? "600 17px Segoe UI, sans-serif":"15px Consolas, monospace");
       g.fillStyle="#264b4a"; g.fillText(text,a,b);
     }
-    label("Zone de recherche",140,23,"center",true);
-    label("Colonnes",390,23,"center",true);
+    label(english ? "Search area" : "Zone de recherche",140,23,"center",true);
+    label(english ? "Columns" : "Colonnes",390,23,"center",true);
     g.fillStyle="#dce5db"; g.fillRect(33,40,214,344);
     g.fillStyle="#89a19a";
     for (let i=9;i<=49;i++) for (let j=9;j<=75;j++) {
